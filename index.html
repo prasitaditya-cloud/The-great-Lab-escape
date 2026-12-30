@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Great Lab Escape: Samyukth 2027</title>
+<meta name="claude:search" content="A side-scrolling running and jumping game promoting Samyukth 2027 at CSIR-IICT. A researcher flees the lab, jumping over supervisors and paperwork to reach the fest gate.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#14092e;color:#fff;font:11px/1.9 'Press Start 2P',monospace;text-align:center;touch-action:manipulation;user-select:none}
+main{max-width:720px;margin:auto;padding:10px}
+canvas{width:100%;display:block;border:3px solid #ffb400;touch-action:none}
+button,a{display:block;width:100%;font:inherit;background:#ff5c9d;color:#14092e;border:0;border-bottom:5px solid #a3215c;padding:16px;margin-top:12px;text-decoration:none;cursor:pointer}
+#talk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.who{display:flex;flex-direction:column;align-items:flex-start;padding:8px;background:#2b1a5e;border:3px solid #fff;border-radius:6px}
+.who.me{align-items:flex-end;border-color:#ffb400}
+.who p{position:relative;width:100%;min-height:92px;margin:0 0 12px;padding:8px;display:flex;align-items:center;justify-content:center;background:#fff;color:#24124d;border-radius:18px;font:700 15px/1.3 'Comic Neue','Comic Sans MS',cursive}
+.who p::after{content:"";position:absolute;bottom:-12px;left:18px;border:8px solid transparent;border-top:12px solid #fff;border-bottom:0}
+.who.me p::after{left:auto;right:18px}
+.who svg{width:56px;height:56px}
+</style>
+</head>
+<body>
+<main><canvas id="c" width="600" height="360" aria-label="Game area"></canvas><div id="talk"><div class="who"><p id="sv">Where are you going?</p><svg viewBox="0 0 64 64" role="img" aria-label="Supervisor"><path d="M8 64Q10 46 32 46T56 64Z" fill="#3d4a63"/><circle cx="32" cy="29" r="19" fill="#c98d62"/><path d="M13 28Q10 14 20 12L18 22ZM51 28Q54 14 44 12L46 22Z" fill="#cfd3dc"/><g fill="none" stroke="#111" stroke-width="2"><circle cx="24" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><path d="M30 28h4"/><path d="M17 19l12 4M47 19l-12 4M26 44q6-3 12 0"/></g><g fill="#111"><circle cx="24" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g><path d="M29 50h6l2 14h-10Z" fill="#e8327c"/><path d="M23 39q9-6 18 0q-9 3-18 0Z" fill="#8a8f9e"/></svg></div><div class="who me"><p id="me">Sir, it’s Samyukth time!</p><svg viewBox="0 0 64 64" role="img" aria-label="Researcher"><path d="M8 64Q10 46 32 46T56 64Z" fill="#fff"/><circle cx="32" cy="29" r="19" fill="#c98d62"/><path d="M13 28Q10 6 34 9Q54 9 51 28Q46 16 36 17Q24 22 17 19Z" fill="#1c1208"/><g fill="none" stroke="#111" stroke-width="2"><circle cx="24" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><path d="M30 28h4"/><path d="M24 38q8 8 16 0"/></g><g fill="#111"><circle cx="24" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g><path d="M28 47l4 9 4-9Z" fill="#38d9a9"/></svg></div></div><div id="o"></div><button id="p">Pause</button><button id="m">Sound: on</button></main>
+<script>
+// EDIT THESE when details are final
+const CONFIG={date:"Dates to be announced",venue:"CSIR-IICT, Hyderabad",register:"",festDate:"",gameURL:"https://prasitaditya-cloud.github.io/The-great-Lab-escape/"};
+const x=document.getElementById('c').getContext('2d'),O=document.getElementById('o');
+const G=300,END=5000,ZONES=["🎵 Music","💃 Dance","🏅 Sports","🎯 Games"];
+let lead,shown,ph,lost,y,vy,jumps,d,obs,pens,gap,hurt,data,zone,banner,bt,on=false,next;
+
+const LINES=`Where is the manuscript?
+Any results?
+Just one small experiment!
+Did you check the NMR?
+Repeat it in triplicate!
+Why is the yield 3%?
+Send me the draft tonight!
+Have you read this paper?
+Group meeting in 5 minutes!
+Where is your lab notebook?
+Just a quick discussion!
+Reviewer 2 wants more data!
+Is the column still running?
+Who left the rotavap on?
+Your TLC has five spots!
+Weekend plans? Cancel them!
+Add one more control!
+The deadline was yesterday!
+Can you make the graph bluer?
+Why is this figure blurry?
+Did you label that flask?
+Who finished the acetone?
+Submit the abstract!
+I had a new idea at 3 AM!
+It is only 50 reactions!
+Where is the progress report?
+Have you tried heating it?
+Have you tried cooling it?
+Stir it for one more week!
+Science never sleeps!
+The HPLC is free at midnight!
+Your sample is still in the oven!
+Just redo the whole chapter!
+Font size 11, not 12!
+Where are the error bars?
+n = 1 is not data!
+Did you book the XRD slot?
+The journal wants revisions!
+Version final_v7 is not final!
+Check your email!
+I sent it two minutes ago!
+Why no reply since 11 PM?
+Order the chemicals today!
+The budget is finished!
+Write a grant by Monday!
+Can we make it novel?
+Cite my 2009 paper!
+Your baseline is crying!
+Is this compound or grease?
+Solvent peak is not a result!
+Dry it and weigh again!
+Where did 40 mg go?
+Characterise everything!
+The mass does not match!
+Run a blank first!
+Did you calibrate it?
+Who broke my beaker?
+Goggles on, please!
+Come to my cabin!
+We need to talk about Fig. 3!
+Just five minutes, I promise!
+Your thesis misses you!
+Chapter one is still blank!
+Coffee later, data now!
+You look free. Are you free?
+I found a typo on page 87!
+Make slides for tomorrow!
+The collaborator is waiting!
+Did the crystals grow?
+Seed it and pray!
+Scratch the flask harder!
+Scale it up to 10 grams!
+Now do it without catalyst!
+Try 30 more solvents!
+Explain this outlier!
+Your p-value is shy!
+The animals need no holiday!
+Autoclave is waiting for you!
+Cells don’t know it’s Sunday!
+Did you feed the cultures?
+Contamination again?!
+PCR failed? Run it again!
+Back up your data!
+Who saved it on the desktop?
+Plagiarism check today!
+Your references are in chaos!
+Patent first, party later!
+The auditor is coming!
+Stock register, please!
+Seminar is moved to today!
+You are presenting next!
+Ask me anything. After results!
+My old students never slept!
+In my PhD we had no chairs!
+Is that a fest wristband?
+Dance practice? During reflux?!
+Leave the guitar, take a pipette!
+Sports can wait. Kinetics can’t!
+Who approved this festival?
+Wait, is there free food?
+Fine, save me a samosa!
+Are registrations still open?
+I used to dance too, you know!
+Slow down, my knees!
+One selfie at Samyukth, then work!
+Come back, I have feedback!`.split('\n');
+let deck=[],say='',sayT=0,AC,muted=false,beat=0;
+function talk(){if(!deck.length){deck=[...LINES];for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}}say=deck.pop();sayT=170;show('sv',say);show('me','…')}
+function tone(f,len=.1,type='square',vol=.06,to=f,wait=0){if(!AC||muted)return;const a=AC.currentTime+wait,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(to,a+len);g.gain.setValueAtTime(vol,a);g.gain.exponentialRampToValueAtTime(.001,a+len);o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+len)}
+const jingle=(n,type)=>n.forEach((f,i)=>tone(f,.14,type,.07,f,i*.11));
+function audioOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
+function music(){const m=[330,0,392,440,0,392,330,294,262,0,330,392,0,330,294,0],n=beat++%16;if(m[n])tone(m[n],.1,'square',.025);if(n%2==0)tone([131,131,110,98][n/4|0],.12,'triangle',.08)}
+const REPLIES=`Sir, it’s Samyukth time!
+Sir, my results are on the dance floor!
+Manuscript later, music first, sir!
+Sir, I’m doing fieldwork. At the fest!
+Sorry sir, network issue!
+Sir, this is a stress-relief experiment!
+My yield of fun is 100%, sir!
+Sir, even the rotavap needs a break!
+I’ll reply after the DJ, sir!
+Sir, catch me at the food stall!
+It’s peer review of my dance moves!
+Sir, n = 1 Samyukth per year!
+Column is running. So am I!
+Sir, please submit your request later!
+I’m collecting data on happiness!
+Sir, join us. Bring your knees!
+Error: scholar not found!
+Sir, the samosas won’t wait!
+Revision accepted. After Samyukth!
+Sir, my guitar has a deadline too!
+This is my control experiment, sir!
+Sir, I’m out of office. And lab!
+Football first, FTIR later!
+Sir, you promised “five minutes” in June!
+My abstract: gone to Samyukth.
+Sir, kindly find attached: my absence.
+I’m optimising my weekend, sir!
+Sir, the fest is statistically significant!
+Future work, sir. Very future!
+Sir, save your feedback for karaoke!`.split('\n');
+let mine=[];
+function mix(a){const d=[...a];for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
+const show=(id,v)=>document.getElementById(id).textContent=v;
+function reply(){if(!mine.length)mine=mix(REPLIES);show('me',mine.pop())}
+
+let parts=[],shield=0,chai=null,chaiT=600,pts=0,streak=0,shake=0,count=0,paused=false,buf=0,best=0;
+try{best=+localStorage.getItem('escapeBest')||0}catch(e){}
+const score=()=>(d|0)+pts;
+function burst(a,b,c,n){for(let i=0;i<n;i++)parts.push({x:a,y:b,c,vx:Math.random()*6-3,vy:-Math.random()*4,l:25+Math.random()*15})}
+function step(){
+if(count>0){if(count%60==0)tone(440,.12);if(--count==0)tone(880,.3);return}
+const h=hurt,n=data,air=y<G,v=5+d/900;
+core();
+if(data>n){pts+=50;burst(150,y-40,'#38d9a9',8)}
+if(hurt>h){streak=0;shake=16;burst(165,y-25,'#ff5c9d',18)}
+if(air&&y>=G){burst(150,G,'#fff8',6);if(buf){buf=0;jump()}}
+if(buf)buf--;if(shield)shield--;
+obs.forEach(o=>{if(!o.hit&&!o.done&&o.x<120){o.done=1;pts+=10*Math.min(++streak,5);if(streak%5==0){banner='Clean streak x'+streak+'!';bt=50;jingle([784,988,1175])}}});
+if(--chaiT<=0){chai={x:640,y:175};chaiT=800}
+if(chai){chai.x-=v;if(Math.abs(chai.x-150)<32&&Math.abs(chai.y-(y-35))<48){chai=null;shield=300;banner='Chai power!';bt=60;jingle([523,784,1047])}else if(chai.x<-40)chai=null}
+parts.forEach(q=>{q.x+=q.vx-v*.4;q.y+=q.vy;q.vy+=.25;q.l--});parts=parts.filter(q=>q.l>0)}
+function draw(){
+x.save();if(shake>0&&!paused){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake--}
+paint();
+if(on){parts.forEach(q=>box(q.c,q.x,q.y,4,4));
+if(chai){dot('#ffb40066',chai.x,chai.y,22+Math.sin(ph*2)*3);t('☕',chai.x,chai.y,26)}
+if(shield&&(shield>60||shield%10>4)){x.strokeStyle='#ffd35a';x.lineWidth=4;x.beginPath();x.ellipse(150,y-37,32,46,0,0,7);x.stroke()}
+box('#14092ecc',150,42,300,8);box('#ffb400',150,42,Math.min(300,d/END*300),8);
+['♫','★','⚑','♥'].forEach((c,i)=>t(c,210+i*60,46,11,d>=(i+1)*1000?'#fff':'#ffffff77'));
+extras();
+if(count>0){dot('#14092ecc',330,170,46);t(Math.ceil(count/60),332,172,36,'#ffb400')}
+if(paused){box('#14092ecc',0,0,600,360);t('PAUSED',300,180,26,'#ffb400')}}
+x.restore()}
+function setPause(v){paused=on&&v;document.getElementById('p').textContent=paused?'Resume':'Pause'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
+
+const RES=Math.min(2,window.devicePixelRatio||1);x.canvas.width=600*RES;x.canvas.height=360*RES;x.scale(RES,RES);
+const MISSIONS=[['Collect 8 data points',8,()=>data],['Clear 7 hurdles in a row',7,()=>topS],['Smash 2 hurdles with chai',2,()=>smashed],['Reach the Sports zone',3000,()=>d|0]];
+let mi=0,mdone=false,smashed=0,topS=0,lastZ=0,flash=0,endAt=0;
+try{mi=+localStorage.getItem('escapeMission')||0}catch(e){}
+function extras(){
+topS=Math.max(topS,streak);const[label,goal,get]=MISSIONS[mi%4];
+if(!mdone&&get()>=goal){mdone=true;pts+=500;banner='Mission done! +500';bt=80;jingle([659,880,1319])}
+if(zone>lastZ){lastZ=zone;flash=20;burst(300,130,'#ffb400',30)}
+if(d>4000){for(const[a,c]of[[90,'#ff5c9d22'],[510,'#38d9a922']]){x.fillStyle=c;x.beginPath();x.moveTo(a,0);x.lineTo(a+Math.sin(ph/6+a)*120-45,G);x.lineTo(a+Math.sin(ph/6+a)*120+45,G);x.fill()}}
+if(lead<60){t('💢',150-shown+16,G-84,16);t('💦',172,y-82,14)}else if(shield||lost)t('✨',172,y-82,14);
+box('#14092ecc',130,340,340,18);t(mdone?'✓ Mission complete':label+'  '+Math.min(goal,get())+'/'+goal,300,350,8,mdone?'#38d9a9':'#fff');
+if(flash){flash--;box('rgba(255,255,255,'+flash/40+')',0,0,600,360)}}
+function over(win){ending(win);endAt=performance.now();
+const stamps=['🎵 Music','💃 Dance','🏅 Sports','🎯 Games'].map((z,i)=>(i<zone?'✅ ':'🔒 ')+z).join('<br>');
+const days=Math.ceil((new Date(CONFIG.festDate)-Date.now())/864e5);
+O.insertAdjacentHTML('afterbegin',`<p>Your fest pass: ${zone} of 4 stamps<br>${stamps}</p><p>${mdone?'Mission complete! A new one awaits.':'Mission still open: '+MISSIONS[mi%4][0]}</p>${days>0?`<p>${days} days to Samyukth!</p>`:''}`);
+if(mdone){mi++;try{localStorage.setItem('escapeMission',mi)}catch(e){}}}
+addEventListener('keydown',e=>{if(!on&&(e.code=='Space'||e.code=='Enter')&&e.target.tagName!='BUTTON'&&e.target.tagName!='A'&&performance.now()-endAt>1200){e.preventDefault();start()}});
+
+let fest;
+function festOn(){clearInterval(fest);let n=-9;
+const lead=[523,0,659,784,0,784,880,784,659,0,587,659,0,523,587,0,698,0,880,1047,0,880,784,0,659,784,880,784,659,587,523,0];
+fest=setInterval(()=>{if(document.hidden||++n<0)return;const k=n%32;if(lead[k])tone(lead[k],.16,'square',.04);
+if(k%8==0||k%8==3||k%8==6)tone(160,.14,'sine',.2,50);if(k%4==2)tone(1800,.04,'triangle',.05,900);
+if(k%4==0)tone([131,131,175,196][k/8|0],.3,'triangle',.08)},140)}
+function start(){clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
+function jump(){if(on&&jumps>=2)buf=8;if(on&&!paused&&count<=0&&jumps<2){tone(260,.16,'square',.07,620);vy=-12;jumps++}}
+
+let tick=0;
+function core(){
+if(++tick>=10-Math.min(4,d/1200)){tick=0;music()}
+if(sayT)sayT--;if(sayT==110)reply();if(sayT<=0&&Math.random()<.02){talk()}
+const v=(5+d/900)*(hurt?.55:1),hard=Math.min(1,(d+data*40)/END);d+=v/6;ph+=v*.04;
+vy+=.65;y+=vy;if(y>=G){y=G;vy=0;jumps=0}
+if(--next<=0){const add=(dx,tall)=>{const i=(tall?5:0)+(Math.random()*(tall?2:5)|0);obs.push({x:640+dx,i,h:tall?66:34,m:['Lab bench!','Lab chair!','Microscope!','Rotavap!','Acetone spill!','Gas cylinder!','NMR magnet!'][i]})};
+ if(hard>.55&&Math.random()<.3)add(0,true);else{add(0,false);if(hard>.3&&Math.random()<hard*.5)add(52,false)}
+ next=Math.max(40,68-hard*26)+Math.random()*(50-hard*20)|0;
+ if(Math.random()<.6)pens.push({x:640+v*20,y:150+Math.random()*80})}
+obs.forEach(o=>{o.x-=v;if(!o.hit&&shield&&Math.abs(o.x-150)<34){o.hit=o.dead=1;smashed++;pts+=50;burst(o.x,G-20,'#ffb400',16);tone(500,.12,'square',.08,90)}else if(!o.hit&&!hurt&&Math.abs(o.x-150)<[28,20,22,26,28,18,28][o.i]&&y>G-o.h){o.hit=1;tone(200,.35,'sawtooth',.12,50);talk();lead-=55;hurt=70;banner=lead>0?'He’s catching up!':o.m;bt=60;lost=false}});
+pens.forEach(p=>{p.x-=v;if(!p.got&&Math.abs(p.x-150)<30&&Math.abs(p.y-(y-35))<44){p.got=1;data++;tone(990,.07);tone(1320,.1,'square',.06,1320,.07)}});
+obs=obs.filter(o=>o.x>-40&&!o.dead);pens=pens.filter(p=>p.x>-40&&!p.got);
+if(hurt)hurt--;else lead=Math.min(200,lead+.14);
+if(lead>=190&&!lost){lost=true;banner='You lost him!';bt=70}
+shown+=(lead-shown)*.08;
+if(zone<4&&d>(zone+1)*1000){jingle([523,659,784,1047]);banner=ZONES[zone++]+' zone!';bt=100}
+if(lead<=0)over(false);else if(d>=END)over(true)}
+
+function t(s,a,b,n=12,c='#fff'){x.font=n+"px 'Press Start 2P',monospace";x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(s,a,b)}
+const box=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+const dot=(c,a,b,r)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+function limb(c,w,a,b,a1,l1,a2,l2){const k=a+Math.sin(a1)*l1,m=b+Math.cos(a1)*l1,e=k+Math.sin(a2)*l2,f=m+Math.cos(a2)*l2;x.strokeStyle=c;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(a,b);x.lineTo(k,m);x.lineTo(e,f);x.stroke();return[e,f]}
+// animated runner: feet at (a,b), dir 1 faces right
+function person(a,b,dir,p,sup,air,size=1){
+x.save();x.translate(a,b);x.scale(dir*size,size);
+if(!air)x.translate(0,-Math.abs(Math.cos(p))*3);
+const coat=sup?'#3d4a63':'#fff',pant=sup?'#222a3a':'#3b6fd4',skin='#c98d62';
+const leg=q=>{const th=air?(q?-.5:.9):Math.sin(p+q)*.85,sh=th-(air?1:Math.max(0,Math.cos(p+q))*1.5);const[e,f]=limb(q?'#1b2438':pant,8,0,-30,th,15,sh,15);box('#111',e-3,f-3,11,5)};
+const arm=q=>{const u=air?2.2:-Math.sin(p+q)*.9;const[e,f]=limb(q?'#b9bfd0':coat,7,2,-52,u,11,u+1.4,11);dot(skin,e,f,3.5);return[e,f]};
+leg(Math.PI);arm(Math.PI);leg(0);
+x.fillStyle=coat;x.beginPath();x.moveTo(-7,-58);x.lineTo(9,-58);x.lineTo(11,-27);x.lineTo(-13-(sup?0:Math.sin(p)*3),-25);x.fill();
+if(sup){box('#fff',4,-57,5,9);box('#e8327c',6,-55,3,17)}else box('#38d9a9',5,-57,4,12);
+dot(skin,3,-68,10);dot(sup?'#cfd3dc':'#1c1208',1,-73,9);
+x.strokeStyle='#111';x.lineWidth=1.5;x.strokeRect(5,-71,8,6);box('#111',-3,-69,8,1.5);
+if(sup)box('#8a8f9e',6,-63,8,2.5);else box('#7a2b20',8,-63,4,2);
+const[e,f]=arm(0);if(sup){box('#fff',e-3,f-11,12,15);box('#888',e-1,f-7,8,1.5);box('#888',e-1,f-3,8,1.5)}
+x.restore()}
+
+function scenery(s,z,out){
+const loop=(gapw,n,speed,fn)=>{for(let i=0;i<n;i++){const L=gapw*n;fn(((i*gapw-s*speed)%L+L)%L-gapw,i)}};
+if(out){const g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,'#1a1050');g.addColorStop(1,'#e0607e');box(g,0,0,600,G);
+for(let i=0;i<30;i++)box('#fff8',i*83%600,i*47%130,2,2);dot('#ffe9a8',520,60,24);
+far(s,true);
+loop(170,6,.2,(a,i)=>{const h=90+i%3*35;box('#2d1f5e',a,G-h,130,h);for(let r=0;r<h-25;r+=24)for(let c=0;c<5;c++)box((r+c+i)%3?'#ffd35a':'#4a3a80',a+12+c*23,G-h+10+r,10,12)});
+loop(190,5,.6,a=>{box('#4a2c1c',a+20,G-55,10,55);dot('#1f7a5a',a+25,G-70,28);dot('#2a9970',a+8,G-55,18);dot('#2a9970',a+44,G-57,18)});
+x.strokeStyle='#fff6';x.lineWidth=1;x.beginPath();x.moveTo(0,40);x.lineTo(600,40);x.stroke();
+loop(30,22,.6,(a,i)=>{x.fillStyle=['#ffb400','#ff5c9d','#38d9a9'][i%3];x.beginPath();x.moveTo(a,40);x.lineTo(a+18,40);x.lineTo(a+9,58);x.fill()});return}
+box(['#4b3a8c','#6a3590','#8a3a7e','#2a6e8a'][z],0,0,600,G);box('#0003',0,210,600,90);far(s,false);box('#221447',0,0,600,48);
+loop(200,5,.3,a=>{box('#fff',a+40,40,80,8);box('#ffffff18',a+30,48,100,26)});
+loop(260,4,.3,(a,i)=>{box('#ddd',a+20,75,100,80);box('#151a4a',a+25,80,90,70);dot('#ffe9a8',a+95,97,9);for(let k=0;k<5;k++)box('#2d3573',a+28+k*18,125-k%3*9,15,25+k%3*9);box('#ddd',a+68,80,4,70);
+box('#ffb400',a+160,80,62,48);box('#24124d',a+164,84,54,40);t(['♫','★','⚛','♥'][(i+z)%4],a+191,104,20,'#ffb400')});
+loop(300,4,.5,a=>{for(const h of[170,206]){box('#d9a066',a+10,h,110,5);for(let k=0;k<5;k++){const c=['#38d9a9','#ff5c9d','#ffb400','#6fc3ff','#c99bff'][(k+h)%5];box('#dff',a+22+k*19,h-22,5,10);x.fillStyle=c;x.beginPath();x.moveTo(a+22+k*19,h-14);x.lineTo(a+32+k*19,h);x.lineTo(a+17+k*19,h);x.fill()}}
+box('#c8cbe0',a+160,160,100,140);box('#1d2b55',a+168,170,84,62);box('#8fd8ff44',a+168,170,84,30);box('#777d99',a+160,235,100,8);box('#999fbc',a+170,252,36,40);box('#999fbc',a+214,252,36,40);dot('#38d9a9',a+190,221,9);
+for(let k=0;k<3;k++)dot('#bff8',a+190+k*4,205-(s/3+k*14)%34,3+k)})}
+
+function hype(s,p,out){
+const msg=['SAMYUKTH 2027!','MUSIC & DANCE!','SPORTS & GAMES!','BRING YOUR LAB!','EXPERIMENTS CAN WAIT!'];
+const m=msg[Math.floor(performance.now()/4000)%msg.length];
+box('#ffb400',215,56,370,38);box('#e8327c',215,90,370,5);t(m,400,74,16,'#24124d');
+for(let k=0;k<5;k++){const bx=((k*137-s*.4)%680+680)%680-40,by=140+k%3*25+Math.sin(p/6+k)*7;x.strokeStyle='#fff8';x.lineWidth=1;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-4,by+30);x.stroke();dot(['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4],bx,by,11)}
+const party=out||bt>40||!on;
+if(party)for(let k=0;k<45;k++)box(['#ff5c9d','#ffb400','#38d9a9','#fff'][k%4],(k*97+Math.sin(p/5+k)*12)%600,(k*53+p*(12+k%5*3))%300,4,7);
+if(out)for(let k=0;k<14;k++){const c=((k*48-s*.7)%672+672)%672-30,j=Math.abs(Math.sin(p/3+k))*9,col=['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4];box(col,c-7,G-30-j,14,24);dot('#c98d62',c,G-38-j,8);box(col,c-14,G-48-j,4,22);box(col,c+10,G-48-j,4,22)}}
+
+function gear(i,a,p){const b=(c,dx,dy,w,h)=>box(c,a+dx,G-dy,w,h),o=(c,dx,dy,r)=>dot(c,a+dx,G-dy,r);
+if(i==0){b('#e8e2d0',-28,34,56,7);b('#8a5a32',-25,27,50,19);b('#5c3a1e',-25,8,6,8);b('#5c3a1e',19,8,6,8);b('#ffd35a',-6,22,12,3);b('#38d9a9',-18,44,8,10);b('#ff5c9d',8,42,10,8)}
+if(i==1){b('#2f8fd0',-16,40,8,24);b('#2f8fd0',-16,22,32,7);b('#aaa',-2,15,5,11);b('#aaa',-14,5,30,3);o('#222',-13,3,3);o('#222',15,3,3)}
+if(i==2){b('#333a55',-18,7,36,7);b('#dfe3f0',6,36,8,30);b('#dfe3f0',-10,38,22,8);b('#222',-12,44,8,20);b('#8fd8ff',-14,17,22,4);o('#ffb400',9,20,5)}
+if(i==3){b('#c8cbe0',-22,14,44,14);b('#38d9a9',-16,10,10,5);b('#8a8f9e',8,40,6,28);b('#dff',-12,33,24,4);o('#ffb400',-14,24,10);o('#dff',14,38,6+Math.sin(p))}
+if(i==4){x.fillStyle='#8fffe0aa';x.beginPath();x.ellipse(a,G,30,7,0,0,7);x.fill();b('#a8702c',6,22,14,20);b('#fff',8,16,10,7);o('#8fffe0',-10,8+Math.abs(Math.sin(p/2))*14,3);t('!',a-6,G-32,16,'#ffb400')}
+if(i==5){b('#1f9e6a',-13,56,26,56);o('#1f9e6a',0,54,13);b('#aaa',-4,72,8,8);o('#ff5c9d',9,66,5);b('#fff',-10,42,20,14);t('N2',a,G-35,8,'#24124d');b('#666',-16,28,32,3)}
+if(i==6){b('#dfe3f0',-24,58,48,44);o('#dfe3f0',-12,58,8);o('#dfe3f0',12,58,8);b('#666',-20,14,6,14);b('#666',14,14,6,14);b('#e8327c',-24,40,48,8);t('NMR',a,G-24,8,'#24124d')}}
+
+function far(s,out){for(let i=0;i<8;i++){const a=((i*110-s*.1)%880+880)%880-140;
+if(out){x.fillStyle='#4a2a6e';x.beginPath();x.ellipse(a+60,G,100,70+i%3*25,0,Math.PI,0);x.fill()}
+else{box('#ffffff12',a,58,8,242);box('#ffffff12',a,62+i%3*5,110,5);dot('#ffffff14',a+55,200+i%2*30,18)}}}
+function near(s){for(let i=0;i<5;i++){const a=((i*230-s*1.7)%1150+1150)%1150-150;x.fillStyle='#0d0622dd';
+if(i%2){box('#0d0622dd',a,338,90,22);box('#0d0622dd',a+12,322,10,16);box('#0d0622dd',a+58,330,22,8)}else{x.beginPath();x.moveTo(a+30,316);x.lineTo(a+40,316);x.lineTo(a+68,360);x.lineTo(a+2,360);x.fill()}}}
+
+function paint(){
+const s=on?d*6:0,p=performance.now()/75,out=on&&d>4000;
+scenery(s,on?Math.min(zone,3):0,out);hype(s,p,out);
+box(out?'#7b6a8f':'#c4622d',0,G+2,600,58);box('#ffffff55',0,G+2,600,4);
+for(let i=0;i<17;i++)box('#14092e88',i*40-s%40,G+6,3,54);box('#14092e88',0,G+30,600,3);
+if(!on){t('THE GREAT LAB ESCAPE',300,24,20,'#ffb400');t('Reach the Samyukth gate!',300,190);person(360,G,1,p,false,false,1.3);person(200,G,1,p+1,true,false,1.3);return}
+if(END-d<90){const a=150+(END-d)*6;box('#ffb400',a-60,150,12,150);box('#ffb400',a+60,150,12,150);box('#ff5c9d',a-70,130,152,34);t('SAMYUKTH',a+6,142,13,'#14092e');t('CSIR-IICT',a+6,156,8,'#14092e')}
+pens.forEach(q=>{dot('#ffffff33',q.x,q.y,17);t('📊',q.x,q.y,24)});
+obs.forEach(o=>{dot('#0004',o.x,G+4,16);gear(o.i,o.x,p)});
+dot('#0005',150,G+4,18);
+if(!(hurt%10>5))person(150,y,1,on?ph:p,false,y<G);
+if(d>1500&&!hurt)for(let k=0;k<4;k++)box('#fff7',95-(p*9+k*23)%60,y-60+k*14,18+d/300,2);
+if(shown<185)person(150-shown,G,1,ph*.92+2,true,false);
+near(s);
+box('#14092ecc',0,4,600,34);t('Data '+data,75,22);t(score(),300,22);t('Lead',442,22,10);box('#ffffff33',476,15,110,12);box(lead<60?'#ff5c9d':'#38d9a9',476,15,Math.max(0,Math.min(200,shown))*.55,12);
+if(bt){bt--;t(banner,400,114,14,'#ffb400')}}
+
+function ending(win){on=false;festOn();const sc=score(),record=sc>best;if(record){best=sc;try{localStorage.setItem('escapeBest',sc)}catch(e){}}jingle(win?[523,659,784,1047,784,1047]:[392,330,262,196],win?'square':'sawtooth');
+const msg=`${win?'I escaped the lab and reached Samyukth':'My supervisor caught me at '+(d/END*100|0)+'%'} with a score of ${sc} 🏃 Can you do better? ${CONFIG.gameURL}`.trim();
+O.innerHTML=`<p>${win?'You made it to Samyukth!':'Caught! “Got a minute?”'}<br>Score: ${sc}${record?' (new best!)':'<br>Your best: '+best}<br>Data points: ${data}</p><p>Samyukth 2027: music, dance, sports, games and friends<br>${CONFIG.date}<br>${CONFIG.venue}</p>${CONFIG.register?`<a href="${CONFIG.register}" target="_blank" rel="noopener">Register now</a>`:'<p>Registration opens soon</p>'}<button id="r">Run again</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Share result</a>`;
+document.getElementById('r').onclick=start}
+
+O.innerHTML='<p>Tap or press Space to jump.<br>Tap twice for a double jump.<br>Run clean to lose your supervisor.<br>Stumbles slow you down!<br>Grab ☕ to smash hurdles.</p><button id="r">Run!</button>';
+document.getElementById('r').onclick=start;
+x.canvas.onpointerdown=jump;
+document.getElementById('p').onclick=e=>{setPause(!paused);e.target.blur()};
+document.getElementById('m').onclick=e=>{muted=!muted;e.target.textContent='Sound: '+(muted?'off':'on');e.target.blur()};
+onkeydown=e=>{if(on&&(e.code=='Space'||e.code=='ArrowUp')){e.preventDefault();if(!e.repeat)jump()}};
+let last=0,acc=0;
+(function loop(n=0){acc+=Math.min(100,n-last);last=n;while(acc>16.6){if(on&&!paused)step();acc-=16.6}draw();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
