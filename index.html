@@ -20,6 +20,24 @@ button,a{display:block;width:100%;font:inherit;background:#ff5c9d;color:#14092e;
 .who p::after{content:"";position:absolute;bottom:-12px;left:18px;border:8px solid transparent;border-top:12px solid #fff;border-bottom:0}
 .who.me p::after{left:auto;right:18px}
 .who svg{width:56px;height:56px}
+main{max-width:min(1200px,max(360px,(100vh - 210px)*1.667 + 20px));display:flex;flex-wrap:wrap;column-gap:8px;align-content:flex-start;padding:6px}
+main>canvas,main>#talk,main>#o{flex:0 0 100%;min-width:0}
+#talk{margin-top:6px;gap:6px}
+.who,.who.me{flex-direction:row;align-items:center;gap:6px;padding:4px;border-width:2px}
+.who.me{flex-direction:row-reverse}
+.who svg{width:38px;height:38px;flex:none}
+.who p{min-height:46px;margin:0;padding:4px 6px;font-size:13px;flex:1;width:auto;border-radius:12px}
+.who p::after,.who.me p::after{display:none}
+#o button,#o a{padding:11px;margin-top:8px}
+#p,#m{flex:1;width:auto;padding:8px;margin-top:6px;font-size:9px}
+@media(max-height:500px){.who svg{display:none}.who p{min-height:32px;font-size:11px}main{max-width:max(480px,(100vh - 100px)*1.667)}}
+#ad{margin-top:10px;padding:18px 12px;border:4px solid #ffb400;border-radius:14px;background:linear-gradient(160deg,#4a1d8f,#c91f68);color:#fff}
+#ad h1{margin:10px 0;font-size:clamp(28px,10vw,52px);line-height:1.25;color:#ffd35a;text-shadow:4px 4px 0 #14092e}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tiles div{padding:10px 4px;border-radius:10px;color:#14092e}
+#tiles span{display:block;font-size:32px;line-height:1.4}
+#ad .big{font-size:14px;color:#ffd35a}
+#ad .when{background:#fff;color:#24124d;border-radius:8px;padding:10px}
 </style>
 </head>
 <body>
@@ -221,10 +239,16 @@ if(d>4000){for(const[a,c]of[[90,'#ff5c9d22'],[510,'#38d9a922']]){x.fillStyle=c;x
 if(lead<60){t('💢',150-shown+16,G-84,16);t('💦',172,y-82,14)}else if(shield||lost)t('✨',172,y-82,14);
 box('#14092ecc',130,340,340,18);t(mdone?'✓ Mission complete':label+'  '+Math.min(goal,get())+'/'+goal,300,350,8,mdone?'#38d9a9':'#fff');
 if(flash){flash--;box('rgba(255,255,255,'+flash/40+')',0,0,600,360)}}
+function poster(){
+const tiles=[['🎵','MUSIC','#ff5c9d'],['💃','DANCE','#ffb400'],['🏅','SPORTS','#38d9a9'],['🎯','GAMES','#6fc3ff']].map(([i,n,c])=>`<div style="background:${c}"><span>${i}</span>${n}</div>`).join('');
+O.insertAdjacentHTML('afterbegin',`<section id="ad"><small>CSIR-IICT presents</small><h1>SAMYUKTH<br>2027</h1><p>The annual student festival</p><div id="tiles">${tiles}</div><p class="big">Step out of the lab.<br>Step onto the stage!</p><p class="when">📅 ${CONFIG.date}<br>📍 ${CONFIG.venue}</p><p class="big">Bring your lab mates!</p></section>`);
+document.getElementById('talk').style.display='none';
+const a=document.getElementById('ad');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth'})}
 function over(win){ending(win);endAt=performance.now();
 const stamps=['🎵 Music','💃 Dance','🏅 Sports','🎯 Games'].map((z,i)=>(i<zone?'✅ ':'🔒 ')+z).join('<br>');
 const days=Math.ceil((new Date(CONFIG.festDate)-Date.now())/864e5);
 O.insertAdjacentHTML('afterbegin',`<p>Your fest pass: ${zone} of 4 stamps<br>${stamps}</p><p>${mdone?'Mission complete! A new one awaits.':'Mission still open: '+MISSIONS[mi%4][0]}</p>${days>0?`<p>${days} days to Samyukth!</p>`:''}`);
+poster();
 if(mdone){mi++;try{localStorage.setItem('escapeMission',mi)}catch(e){}}}
 addEventListener('keydown',e=>{if(!on&&(e.code=='Space'||e.code=='Enter')&&e.target.tagName!='BUTTON'&&e.target.tagName!='A'&&performance.now()-endAt>1200){e.preventDefault();start()}});
 
@@ -234,7 +258,7 @@ const lead=[523,0,659,784,0,784,880,784,659,0,587,659,0,523,587,0,698,0,880,1047
 fest=setInterval(()=>{if(document.hidden||++n<0)return;const k=n%32;if(lead[k])tone(lead[k],.16,'square',.04);
 if(k%8==0||k%8==3||k%8==6)tone(160,.14,'sine',.2,50);if(k%4==2)tone(1800,.04,'triangle',.05,900);
 if(k%4==0)tone([131,131,175,196][k/8|0],.3,'triangle',.08)},140)}
-function start(){clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
+function start(){document.getElementById('talk').style.display='';clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
 function jump(){if(on&&jumps>=2)buf=8;if(on&&!paused&&count<=0&&jumps<2){tone(260,.16,'square',.07,620);vy=-12;jumps++}}
 
 let tick=0;
@@ -336,7 +360,7 @@ if(bt){bt--;t(banner,400,114,14,'#ffb400')}}
 
 function ending(win){on=false;festOn();const sc=score(),record=sc>best;if(record){best=sc;try{localStorage.setItem('escapeBest',sc)}catch(e){}}jingle(win?[523,659,784,1047,784,1047]:[392,330,262,196],win?'square':'sawtooth');
 const msg=`${win?'I escaped the lab and reached Samyukth':'My supervisor caught me at '+(d/END*100|0)+'%'} with a score of ${sc} 🏃 Can you do better? ${CONFIG.gameURL}`.trim();
-O.innerHTML=`<p>${win?'You made it to Samyukth!':'Caught! “Got a minute?”'}<br>Score: ${sc}${record?' (new best!)':'<br>Your best: '+best}<br>Data points: ${data}</p><p>Samyukth 2027: music, dance, sports, games and friends<br>${CONFIG.date}<br>${CONFIG.venue}</p>${CONFIG.register?`<a href="${CONFIG.register}" target="_blank" rel="noopener">Register now</a>`:'<p>Registration opens soon</p>'}<button id="r">Run again</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Share result</a>`;
+O.innerHTML=`<p>${win?'You made it to Samyukth!':'Caught! “Got a minute?”'}<br>Score: ${sc}${record?' (new best!)':'<br>Your best: '+best}<br>Data points: ${data}</p>${CONFIG.register?`<a href="${CONFIG.register}" target="_blank" rel="noopener">Register now</a>`:'<p>Registration opens soon</p>'}<button id="r">Run again</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Share result</a>`;
 document.getElementById('r').onclick=start}
 
 O.innerHTML='<p>Tap or press Space to jump.<br>Tap twice for a double jump.<br>Run clean to lose your supervisor.<br>Stumbles slow you down!<br>Grab ☕ to smash hurdles.</p><button id="r">Run!</button>';
