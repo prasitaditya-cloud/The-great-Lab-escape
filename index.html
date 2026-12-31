@@ -38,6 +38,35 @@ main>canvas,main>#talk,main>#o{flex:0 0 100%;min-width:0}
 #tiles span{display:block;font-size:32px;line-height:1.4}
 #ad .big{font-size:14px;color:#ffd35a}
 #ad .when{background:#fff;color:#24124d;border-radius:8px;padding:10px}
+#survey{margin-top:10px;padding:16px 12px;border:4px solid #14386b;border-radius:14px;background:#fff;color:#14386b}
+#survey h2{font-size:18px;line-height:1.6;margin:0 0 8px}
+#survey img{width:min(240px,80%);image-rendering:pixelated}
+#o #survey a{background:#ffb400;border-bottom-color:#a87600;color:#14092e;font-size:13px}
+#tabs{display:flex;gap:4px}
+#o #tabs button{flex:1;padding:10px 2px;font-size:9px;margin:0;background:#3b2a78;color:#fff;border-bottom-color:#221447}
+#o #tabs button.sel{background:#ffb400;color:#14092e;border-bottom-color:#a87600}
+#survey,#ad{margin-top:6px;padding:10px}
+#survey h2{font-size:15px;margin:0 0 4px}
+#survey p{margin:4px 0}
+#survey img{width:min(200px,60%,30vh)}
+#ad h1{font-size:clamp(22px,8vw,36px);margin:4px 0}
+#ad p{margin:6px 0}
+#tiles{grid-template-columns:repeat(4,1fr);gap:4px}
+#tiles div{font-size:8px;padding:6px 0}
+#tiles span{font-size:24px}
+#fest #ad{padding:8px}
+#fest #ad small,#fest #ad p.big+p.when+p.big{display:none}
+#fest #ad h1{font-size:clamp(20px,7vw,30px);margin:2px 0}
+#fest #ad h1 br{display:none}
+#fest #ad p{margin:4px 0;font-size:9px}
+#fest #ad .big{font-size:10px}
+#fest #tiles span{font-size:20px}
+#fest #survey{display:grid;grid-template-columns:42% 1fr;column-gap:8px;align-items:center;padding:8px}
+#fest #survey h2{grid-column:1/-1;font-size:13px}
+#fest #survey h2 br,#fest #survey p+img+p{display:none}
+#fest #survey p{grid-column:1/-1;font-size:9px}
+#fest #survey img{width:100%}
+#o #fest #survey a{font-size:11px;margin:0;padding:14px 4px}
 </style>
 </head>
 <body>
@@ -241,14 +270,24 @@ box('#14092ecc',130,340,340,18);t(mdone?'✓ Mission complete':label+'  '+Math.m
 if(flash){flash--;box('rgba(255,255,255,'+flash/40+')',0,0,600,360)}}
 function poster(){
 const tiles=[['🎵','MUSIC','#ff5c9d'],['💃','DANCE','#ffb400'],['🏅','SPORTS','#38d9a9'],['🎯','GAMES','#6fc3ff']].map(([i,n,c])=>`<div style="background:${c}"><span>${i}</span>${n}</div>`).join('');
-O.insertAdjacentHTML('afterbegin',`<section id="ad"><small>CSIR-IICT presents</small><h1>SAMYUKTH<br>2027</h1><p>The annual student festival</p><div id="tiles">${tiles}</div><p class="big">Step out of the lab.<br>Step onto the stage!</p><p class="when">📅 ${CONFIG.date}<br>📍 ${CONFIG.venue}</p><p class="big">Bring your lab mates!</p></section>`);
+O.insertAdjacentHTML('afterbegin',`<section id="ad"><small>CSIR-IICT presents</small><h1>SAMYUKTH <br>2027</h1><p>The annual student festival</p><div id="tiles">${tiles}</div><p class="big">Step out of the lab.<br>Step onto the stage!</p><p class="when">📅 ${CONFIG.date}<br>📍 ${CONFIG.venue}</p><p class="big">Bring your lab mates!</p></section>`);
 document.getElementById('talk').style.display='none';
-const a=document.getElementById('ad');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth'})}
+const a=document.getElementById('ad');
+O.insertAdjacentHTML('afterbegin',`<section id="survey"><h2>Help shape <br>Samyukth 2027!</h2><p>Fill in the Researcher Interest Survey. It’s your fest, so tell us what you want.</p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAAB7UlEQVR4nO2bQYrjMBBFX40EvdTcIEexrzY3sw/UYC0bbP4sJMVOYIa4wbGHqVoEpLzFh+K7vlPExIs1/niVBEcdddRRRx09ErVaEetzBHLE+tyu+8MFOLoH7SRJ0/06zQBBkqRH9BgBju5Bc7PQ+BMYzUwDYGbxPQIc/QaqgcWsT5L1pwhw9C8Vn85G+owix/lNAhz9RreSgAyCBcY+oHo8WICjO1C2OYIgumn9aNedJA2na3W0eGu1kMbbl2m8fVn129ECHN3vrU73OZVm6jGpGsy9dRG0dWtan4lBkGak1sHy1uXdOh9trUgzGmjT6j6yNCTJvXUVtMwtgw/RaTFIcxQ5zNYNANmOFeDoblRDmrE+R/TLIpSUkWMZWW8Q4Ohr1eZWECRJmkINHV2LHz63roK2bJFm1qihoRxDtZXPrYugmwRfQmB5MW7Pv5o8vFvXQDcJnm4K1VZ1Y8KD307X6uj9twwBzBhENPYRugFsg56u1dGCrrtjKMuSoJIJWXcnF9Hq6GZ33E2LaaC8eb1PgKMv1dPceu5RaaPPraui+UM1bxBUV8lvFeDoH+t5d6yxX0wlb6TJU8Y10SRpePhGmhbbrCSvo/X/Rau3xmKi0ByVPiOkSYw3NYOdrtVR838tOOqoo446+g+hvwHEc0O5wmNqggAAAABJRU5ErkJggg==" alt="QR code for the Researcher Interest Survey"><p>Playing on this phone? Just tap below.</p><a href="https://scan.page/g9YxDM" target="_blank" rel="noopener">📝 Fill the survey</a></section>`);
+const top=document.getElementById('survey');}
+function layout(){
+if(!document.createElement)return;
+const s=document.getElementById('survey'),a=document.getElementById('ad'),run=document.getElementById('r'),res=document.createElement('section'),bar=document.createElement('nav'),fest=document.createElement('section');
+[...O.childNodes].forEach(n=>{if(n!==s&&n!==a&&n!==run)res.appendChild(n)});
+bar.id='tabs';fest.id='fest';fest.append(a,s);const pages=[['🎉 Samyukth 2027',fest],['🏆 My score',res]];
+const open=k=>pages.forEach(([,p],i)=>{p.style.display=i==k?'':'none';bar.children[i].className=i==k?'sel':''});
+pages.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>open(i);bar.appendChild(b)});
+O.replaceChildren(bar,fest,res,run);document.getElementById('p').style.display='none';open(0);x.canvas.style.display='none';window.scrollTo(0,0)}
 function over(win){ending(win);endAt=performance.now();
 const stamps=['🎵 Music','💃 Dance','🏅 Sports','🎯 Games'].map((z,i)=>(i<zone?'✅ ':'🔒 ')+z).join('<br>');
 const days=Math.ceil((new Date(CONFIG.festDate)-Date.now())/864e5);
 O.insertAdjacentHTML('afterbegin',`<p>Your fest pass: ${zone} of 4 stamps<br>${stamps}</p><p>${mdone?'Mission complete! A new one awaits.':'Mission still open: '+MISSIONS[mi%4][0]}</p>${days>0?`<p>${days} days to Samyukth!</p>`:''}`);
-poster();
+poster();layout();
 if(mdone){mi++;try{localStorage.setItem('escapeMission',mi)}catch(e){}}}
 addEventListener('keydown',e=>{if(!on&&(e.code=='Space'||e.code=='Enter')&&e.target.tagName!='BUTTON'&&e.target.tagName!='A'&&performance.now()-endAt>1200){e.preventDefault();start()}});
 
@@ -258,7 +297,7 @@ const lead=[523,0,659,784,0,784,880,784,659,0,587,659,0,523,587,0,698,0,880,1047
 fest=setInterval(()=>{if(document.hidden||++n<0)return;const k=n%32;if(lead[k])tone(lead[k],.16,'square',.04);
 if(k%8==0||k%8==3||k%8==6)tone(160,.14,'sine',.2,50);if(k%4==2)tone(1800,.04,'triangle',.05,900);
 if(k%4==0)tone([131,131,175,196][k/8|0],.3,'triangle',.08)},140)}
-function start(){document.getElementById('talk').style.display='';clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
+function start(){x.canvas.style.display='';document.getElementById('p').style.display='';document.getElementById('talk').style.display='';clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
 function jump(){if(on&&jumps>=2)buf=8;if(on&&!paused&&count<=0&&jumps<2){tone(260,.16,'square',.07,620);vy=-12;jumps++}}
 
 let tick=0;
@@ -324,7 +363,7 @@ box('#ffb400',215,56,370,38);box('#e8327c',215,90,370,5);t(m,400,74,16,'#24124d'
 for(let k=0;k<5;k++){const bx=((k*137-s*.4)%680+680)%680-40,by=140+k%3*25+Math.sin(p/6+k)*7;x.strokeStyle='#fff8';x.lineWidth=1;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-4,by+30);x.stroke();dot(['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4],bx,by,11)}
 const party=out||bt>40||!on;
 if(party)for(let k=0;k<45;k++)box(['#ff5c9d','#ffb400','#38d9a9','#fff'][k%4],(k*97+Math.sin(p/5+k)*12)%600,(k*53+p*(12+k%5*3))%300,4,7);
-if(out)for(let k=0;k<14;k++){const c=((k*48-s*.7)%672+672)%672-30,j=Math.abs(Math.sin(p/3+k))*9,col=['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4];box(col,c-7,G-30-j,14,24);dot('#c98d62',c,G-38-j,8);box(col,c-14,G-48-j,4,22);box(col,c+10,G-48-j,4,22)}}
+x.globalAlpha=.5;if(out)for(let k=0;k<14;k++){const c=((k*48-s*.7)%672+672)%672-30,j=Math.abs(Math.sin(p/3+k))*9,col=['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4];box(col,c-7,G-30-j,14,24);dot('#c98d62',c,G-38-j,8);box(col,c-14,G-48-j,4,22);box(col,c+10,G-48-j,4,22)}}
 
 function gear(i,a,p){const b=(c,dx,dy,w,h)=>box(c,a+dx,G-dy,w,h),o=(c,dx,dy,r)=>dot(c,a+dx,G-dy,r);
 if(i==0){b('#e8e2d0',-28,34,56,7);b('#8a5a32',-25,27,50,19);b('#5c3a1e',-25,8,6,8);b('#5c3a1e',19,8,6,8);b('#ffd35a',-6,22,12,3);b('#38d9a9',-18,44,8,10);b('#ff5c9d',8,42,10,8)}
@@ -343,18 +382,17 @@ if(i%2){box('#0d0622dd',a,338,90,22);box('#0d0622dd',a+12,322,10,16);box('#0d062
 
 function paint(){
 const s=on?d*6:0,p=performance.now()/75,out=on&&d>4000;
-scenery(s,on?Math.min(zone,3):0,out);hype(s,p,out);
-box(out?'#7b6a8f':'#c4622d',0,G+2,600,58);box('#ffffff55',0,G+2,600,4);
+scenery(s,on?Math.min(zone,3):0,out);hype(s,p,out);x.globalAlpha=1;
+box(out?'#7b6a8f':'#c4622d',0,G,600,60);box('#ffffff55',0,G,600,3);
 for(let i=0;i<17;i++)box('#14092e88',i*40-s%40,G+6,3,54);box('#14092e88',0,G+30,600,3);
 if(!on){t('THE GREAT LAB ESCAPE',300,24,20,'#ffb400');t('Reach the Samyukth gate!',300,190);person(360,G,1,p,false,false,1.3);person(200,G,1,p+1,true,false,1.3);return}
 if(END-d<90){const a=150+(END-d)*6;box('#ffb400',a-60,150,12,150);box('#ffb400',a+60,150,12,150);box('#ff5c9d',a-70,130,152,34);t('SAMYUKTH',a+6,142,13,'#14092e');t('CSIR-IICT',a+6,156,8,'#14092e')}
 pens.forEach(q=>{dot('#ffffff33',q.x,q.y,17);t('📊',q.x,q.y,24)});
-obs.forEach(o=>{dot('#0004',o.x,G+4,16);gear(o.i,o.x,p)});
-dot('#0005',150,G+4,18);
+obs.forEach(o=>{x.fillStyle='#0003';x.beginPath();x.ellipse(o.x,G+3,26,5,0,0,7);x.fill();gear(o.i,o.x,p)});
+x.fillStyle='#0004';x.beginPath();x.ellipse(150,G+4,20,5,0,0,7);x.fill();
 if(!(hurt%10>5))person(150,y,1,on?ph:p,false,y<G);
 if(d>1500&&!hurt)for(let k=0;k<4;k++)box('#fff7',95-(p*9+k*23)%60,y-60+k*14,18+d/300,2);
 if(shown<185)person(150-shown,G,1,ph*.92+2,true,false);
-near(s);
 box('#14092ecc',0,4,600,34);t('Data '+data,75,22);t(score(),300,22);t('Lead',442,22,10);box('#ffffff33',476,15,110,12);box(lead<60?'#ff5c9d':'#38d9a9',476,15,Math.max(0,Math.min(200,shown))*.55,12);
 if(bt){bt--;t(banner,400,114,14,'#ffb400')}}
 
