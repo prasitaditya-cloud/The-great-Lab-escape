@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Great Lab Escape: Samyukth 2027</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you escape the lab? | Samyukth 2027">
+<meta property="og:description" content="Outrun your supervisor, then join Samyukth 2027 at CSIR-IICT. Play now!">
+<meta property="og:url" content="https://prasitaditya-cloud.github.io/The-great-Lab-escape/">
+<meta property="og:image" content="https://prasitaditya-cloud.github.io/The-great-Lab-escape/thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A side-scrolling running and jumping game promoting Samyukth 2027 at CSIR-IICT. A researcher flees the lab, jumping over supervisors and paperwork to reach the fest gate.">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -67,10 +75,45 @@ main>canvas,main>#talk,main>#o{flex:0 0 100%;min-width:0}
 #fest #survey p{grid-column:1/-1;font-size:9px}
 #fest #survey img{width:100%}
 #o #fest #survey a{font-size:11px;margin:0;padding:14px 4px}
+@media(pointer:coarse){
+body.playing{overflow:hidden}
+body.playing main{position:fixed;left:0;top:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:6px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr auto;gap:6px;align-items:center;background:#14092e;touch-action:none}
+body.playing canvas{grid-column:2;grid-row:1/3;width:min((100dvh - 16px)*1.667,100vw - 160px);height:auto}
+body.playing #talk{display:contents}
+body.playing .who{grid-column:1;grid-row:1;flex-direction:column;margin:0}
+body.playing .who.me{grid-column:3}
+body.playing .who svg{display:block}
+body.playing .who p{width:100%;flex:none;font-size:11px;min-height:70px;margin:0 0 4px}
+body.playing #o{display:none}
+body.playing #p{grid-column:1;grid-row:2;margin:0;padding:8px 2px}
+body.playing #m{grid-column:3;grid-row:2;margin:0;padding:8px 2px}
+}
+@media(pointer:coarse) and (orientation:portrait){
+body.playing main{left:100vw;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+body.playing canvas{width:min((100vw - 16px)*1.667,100dvh - 160px)}
+}
+#f{flex:1;width:auto;padding:8px;margin-top:6px;font-size:9px}
+:root:fullscreen{background:#14092e}
+:root:fullscreen body.playing{overflow:hidden}
+:root:fullscreen body.playing main{position:fixed;inset:0;width:auto;height:auto;transform:none;max-width:none;margin:0;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr auto;gap:8px;align-items:center}
+:root:fullscreen body.playing canvas{grid-column:2;grid-row:1/3;width:min((100vh - 22px)*1.667,100vw - 300px);height:auto}
+:root:fullscreen body.playing #talk{display:contents}
+:root:fullscreen body.playing .who{grid-column:1;grid-row:1;flex-direction:column;margin:0}
+:root:fullscreen body.playing .who.me{grid-column:3}
+:root:fullscreen body.playing .who svg{display:block}
+:root:fullscreen body.playing .who p{width:100%;flex:none;margin:0 0 4px;min-height:70px}
+:root:fullscreen body.playing #o{display:none}
+:root:fullscreen body.playing #p{grid-column:1;grid-row:2;margin:0}
+:root:fullscreen body.playing #m{grid-column:3;grid-row:2;margin:0}
+:root:fullscreen body.playing #f{grid-column:1;grid-row:1;align-self:start;margin:0}
+@media(pointer:coarse){:root:fullscreen body.playing canvas{width:min((100vh - 22px)*1.667,100vw - 160px)}}
+@media(pointer:coarse) and (orientation:portrait){
+:root:fullscreen body.playing main{inset:auto;left:100vw;top:0;width:100vh;height:100vw;transform:rotate(90deg)}
+:root:fullscreen body.playing canvas{width:min((100vw - 22px)*1.667,100vh - 160px)}}
 </style>
 </head>
 <body>
-<main><canvas id="c" width="600" height="360" aria-label="Game area"></canvas><div id="talk"><div class="who"><p id="sv">Where are you going?</p><svg viewBox="0 0 64 64" role="img" aria-label="Supervisor"><path d="M8 64Q10 46 32 46T56 64Z" fill="#3d4a63"/><circle cx="32" cy="29" r="19" fill="#c98d62"/><path d="M13 28Q10 14 20 12L18 22ZM51 28Q54 14 44 12L46 22Z" fill="#cfd3dc"/><g fill="none" stroke="#111" stroke-width="2"><circle cx="24" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><path d="M30 28h4"/><path d="M17 19l12 4M47 19l-12 4M26 44q6-3 12 0"/></g><g fill="#111"><circle cx="24" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g><path d="M29 50h6l2 14h-10Z" fill="#e8327c"/><path d="M23 39q9-6 18 0q-9 3-18 0Z" fill="#8a8f9e"/></svg></div><div class="who me"><p id="me">Sir, it’s Samyukth time!</p><svg viewBox="0 0 64 64" role="img" aria-label="Researcher"><path d="M8 64Q10 46 32 46T56 64Z" fill="#fff"/><circle cx="32" cy="29" r="19" fill="#c98d62"/><path d="M13 28Q10 6 34 9Q54 9 51 28Q46 16 36 17Q24 22 17 19Z" fill="#1c1208"/><g fill="none" stroke="#111" stroke-width="2"><circle cx="24" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><path d="M30 28h4"/><path d="M24 38q8 8 16 0"/></g><g fill="#111"><circle cx="24" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g><path d="M28 47l4 9 4-9Z" fill="#38d9a9"/></svg></div></div><div id="o"></div><button id="p">Pause</button><button id="m">Sound: on</button></main>
+<main><canvas id="c" width="600" height="360" aria-label="Game area"></canvas><div id="talk"><div class="who"><p id="sv">Where are you going?</p><svg viewBox="0 0 64 64" role="img" aria-label="Supervisor"><path d="M8 64Q10 46 32 46T56 64Z" fill="#3d4a63"/><circle cx="32" cy="29" r="19" fill="#c98d62"/><path d="M13 28Q10 14 20 12L18 22ZM51 28Q54 14 44 12L46 22Z" fill="#cfd3dc"/><g fill="none" stroke="#111" stroke-width="2"><circle cx="24" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><path d="M30 28h4"/><path d="M17 19l12 4M47 19l-12 4M26 44q6-3 12 0"/></g><g fill="#111"><circle cx="24" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g><path d="M29 50h6l2 14h-10Z" fill="#e8327c"/><path d="M23 39q9-6 18 0q-9 3-18 0Z" fill="#8a8f9e"/></svg></div><div class="who me"><p id="me">Sir, it’s Samyukth time!</p><svg viewBox="0 0 64 64" role="img" aria-label="Researcher"><path d="M8 64Q10 46 32 46T56 64Z" fill="#fff"/><circle cx="32" cy="29" r="19" fill="#c98d62"/><path d="M13 28Q10 6 34 9Q54 9 51 28Q46 16 36 17Q24 22 17 19Z" fill="#1c1208"/><g fill="none" stroke="#111" stroke-width="2"><circle cx="24" cy="28" r="6"/><circle cx="40" cy="28" r="6"/><path d="M30 28h4"/><path d="M24 38q8 8 16 0"/></g><g fill="#111"><circle cx="24" cy="28" r="2"/><circle cx="40" cy="28" r="2"/></g><path d="M28 47l4 9 4-9Z" fill="#38d9a9"/></svg></div></div><div id="o"></div><button id="f">⛶ Full screen</button><button id="p">Pause</button><button id="m">Sound: on</button></main>
 <script>
 // EDIT THESE when details are final
 const CONFIG={date:"Dates to be announced",venue:"CSIR-IICT, Hyderabad",register:"",festDate:"",gameURL:"https://prasitaditya-cloud.github.io/The-great-Lab-escape/"};
@@ -256,7 +299,7 @@ x.restore()}
 function setPause(v){paused=on&&v;document.getElementById('p').textContent=paused?'Resume':'Pause'}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 
-const RES=Math.min(2,window.devicePixelRatio||1);x.canvas.width=600*RES;x.canvas.height=360*RES;x.scale(RES,RES);
+const RES=Math.min(3,Math.max(2,Math.ceil(((window.screen&&screen.width)||1200)*(window.devicePixelRatio||1)/700)));x.canvas.width=600*RES;x.canvas.height=360*RES;x.scale(RES,RES);
 const MISSIONS=[['Collect 8 data points',8,()=>data],['Clear 7 hurdles in a row',7,()=>topS],['Smash 2 hurdles with chai',2,()=>smashed],['Reach the Sports zone',3000,()=>d|0]];
 let mi=0,mdone=false,smashed=0,topS=0,lastZ=0,flash=0,endAt=0;
 try{mi=+localStorage.getItem('escapeMission')||0}catch(e){}
@@ -266,7 +309,7 @@ if(!mdone&&get()>=goal){mdone=true;pts+=500;banner='Mission done! +500';bt=80;ji
 if(zone>lastZ){lastZ=zone;flash=20;burst(300,130,'#ffb400',30)}
 if(d>4000){for(const[a,c]of[[90,'#ff5c9d22'],[510,'#38d9a922']]){x.fillStyle=c;x.beginPath();x.moveTo(a,0);x.lineTo(a+Math.sin(ph/6+a)*120-45,G);x.lineTo(a+Math.sin(ph/6+a)*120+45,G);x.fill()}}
 if(lead<60){t('💢',150-shown+16,G-84,16);t('💦',172,y-82,14)}else if(shield||lost)t('✨',172,y-82,14);
-box('#14092ecc',130,340,340,18);t(mdone?'✓ Mission complete':label+'  '+Math.min(goal,get())+'/'+goal,300,350,8,mdone?'#38d9a9':'#fff');
+box('#14092ecc',130,340,340,18);t(mdone?'✓ Mission complete':label+'  '+Math.min(goal,get())+'/'+goal,300,349,10,mdone?'#38d9a9':'#fff');
 if(flash){flash--;box('rgba(255,255,255,'+flash/40+')',0,0,600,360)}}
 function poster(){
 const tiles=[['🎵','MUSIC','#ff5c9d'],['💃','DANCE','#ffb400'],['🏅','SPORTS','#38d9a9'],['🎯','GAMES','#6fc3ff']].map(([i,n,c])=>`<div style="background:${c}"><span>${i}</span>${n}</div>`).join('');
@@ -283,7 +326,7 @@ bar.id='tabs';fest.id='fest';fest.append(a,s);const pages=[['🎉 Samyukth 2027'
 const open=k=>pages.forEach(([,p],i)=>{p.style.display=i==k?'':'none';bar.children[i].className=i==k?'sel':''});
 pages.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>open(i);bar.appendChild(b)});
 O.replaceChildren(bar,fest,res,run);document.getElementById('p').style.display='none';open(0);x.canvas.style.display='none';window.scrollTo(0,0)}
-function over(win){ending(win);endAt=performance.now();
+function over(win){document.body.classList.remove('playing');ending(win);endAt=performance.now();
 const stamps=['🎵 Music','💃 Dance','🏅 Sports','🎯 Games'].map((z,i)=>(i<zone?'✅ ':'🔒 ')+z).join('<br>');
 const days=Math.ceil((new Date(CONFIG.festDate)-Date.now())/864e5);
 O.insertAdjacentHTML('afterbegin',`<p>Your fest pass: ${zone} of 4 stamps<br>${stamps}</p><p>${mdone?'Mission complete! A new one awaits.':'Mission still open: '+MISSIONS[mi%4][0]}</p>${days>0?`<p>${days} days to Samyukth!</p>`:''}`);
@@ -297,7 +340,7 @@ const lead=[523,0,659,784,0,784,880,784,659,0,587,659,0,523,587,0,698,0,880,1047
 fest=setInterval(()=>{if(document.hidden||++n<0)return;const k=n%32;if(lead[k])tone(lead[k],.16,'square',.04);
 if(k%8==0||k%8==3||k%8==6)tone(160,.14,'sine',.2,50);if(k%4==2)tone(1800,.04,'triangle',.05,900);
 if(k%4==0)tone([131,131,175,196][k/8|0],.3,'triangle',.08)},140)}
-function start(){x.canvas.style.display='';document.getElementById('p').style.display='';document.getElementById('talk').style.display='';clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
+function start(){document.body.classList.add('playing');x.canvas.style.display='';document.getElementById('p').style.display='';document.getElementById('talk').style.display='';clearInterval(fest);mdone=false;smashed=topS=lastZ=flash=0;parts=[];shield=0;chai=null;chaiT=600;pts=0;streak=0;shake=0;count=180;buf=0;setPause(false);show('sv','…');show('me','Sir, it’s Samyukth time!');audioOn();say='';sayT=0;beat=0;y=G;vy=0;jumps=0;d=0;obs=[];pens=[];lead=130;shown=130;ph=0;lost=false;hurt=0;data=0;zone=0;bt=0;next=60;on=true;O.innerHTML='<button id="j">Jump</button>';document.getElementById('j').onpointerdown=jump}
 function jump(){if(on&&jumps>=2)buf=8;if(on&&!paused&&count<=0&&jumps<2){tone(260,.16,'square',.07,620);vy=-12;jumps++}}
 
 let tick=0;
@@ -319,13 +362,14 @@ shown+=(lead-shown)*.08;
 if(zone<4&&d>(zone+1)*1000){jingle([523,659,784,1047]);banner=ZONES[zone++]+' zone!';bt=100}
 if(lead<=0)over(false);else if(d>=END)over(true)}
 
-function t(s,a,b,n=12,c='#fff'){x.font=n+"px 'Press Start 2P',monospace";x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(s,a,b)}
+function t(s,a,b,n=12,c='#fff'){x.shadowColor='transparent';x.font='800 '+n*1.15+'px system-ui,sans-serif';x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(s,a,b)}
 const box=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
 const dot=(c,a,b,r)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
 function limb(c,w,a,b,a1,l1,a2,l2){const k=a+Math.sin(a1)*l1,m=b+Math.cos(a1)*l1,e=k+Math.sin(a2)*l2,f=m+Math.cos(a2)*l2;x.strokeStyle=c;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(a,b);x.lineTo(k,m);x.lineTo(e,f);x.stroke();return[e,f]}
 // animated runner: feet at (a,b), dir 1 faces right
+function pop(){x.shadowColor='#0a0520';x.shadowOffsetX=x.shadowOffsetY=2*RES}
 function person(a,b,dir,p,sup,air,size=1){
-x.save();x.translate(a,b);x.scale(dir*size,size);
+x.save();x.shadowColor='#0a0520';x.shadowOffsetX=x.shadowOffsetY=RES;x.translate(a,b);x.scale(dir*size*1.18,size*1.18);
 if(!air)x.translate(0,-Math.abs(Math.cos(p))*3);
 const coat=sup?'#3d4a63':'#fff',pant=sup?'#222a3a':'#3b6fd4',skin='#c98d62';
 const leg=q=>{const th=air?(q?-.5:.9):Math.sin(p+q)*.85,sh=th-(air?1:Math.max(0,Math.cos(p+q))*1.5);const[e,f]=limb(q?'#1b2438':pant,8,0,-30,th,15,sh,15);box('#111',e-3,f-3,11,5)};
@@ -334,7 +378,7 @@ leg(Math.PI);arm(Math.PI);leg(0);
 x.fillStyle=coat;x.beginPath();x.moveTo(-7,-58);x.lineTo(9,-58);x.lineTo(11,-27);x.lineTo(-13-(sup?0:Math.sin(p)*3),-25);x.fill();
 if(sup){box('#fff',4,-57,5,9);box('#e8327c',6,-55,3,17)}else box('#38d9a9',5,-57,4,12);
 dot(skin,3,-68,10);dot(sup?'#cfd3dc':'#1c1208',1,-73,9);
-x.strokeStyle='#111';x.lineWidth=1.5;x.strokeRect(5,-71,8,6);box('#111',-3,-69,8,1.5);
+x.strokeStyle='#111';x.lineWidth=1.5;x.strokeRect(5,-71,8,6);box('#fff',6,-70,6,4);box('#111',9,-69,2.5,2.5);box('#111',-3,-69,8,1.5);
 if(sup)box('#8a8f9e',6,-63,8,2.5);else box('#7a2b20',8,-63,4,2);
 const[e,f]=arm(0);if(sup){box('#fff',e-3,f-11,12,15);box('#888',e-1,f-7,8,1.5);box('#888',e-1,f-3,8,1.5)}
 x.restore()}
@@ -360,7 +404,7 @@ function hype(s,p,out){
 const msg=['SAMYUKTH 2027!','MUSIC & DANCE!','SPORTS & GAMES!','BRING YOUR LAB!','EXPERIMENTS CAN WAIT!'];
 const m=msg[Math.floor(performance.now()/4000)%msg.length];
 box('#ffb400',215,56,370,38);box('#e8327c',215,90,370,5);t(m,400,74,16,'#24124d');
-for(let k=0;k<5;k++){const bx=((k*137-s*.4)%680+680)%680-40,by=140+k%3*25+Math.sin(p/6+k)*7;x.strokeStyle='#fff8';x.lineWidth=1;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-4,by+30);x.stroke();dot(['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4],bx,by,11)}
+for(let k=0;k<3;k++){const bx=((k*227-s*.4)%680+680)%680-40,by=140+k%3*25+Math.sin(p/6+k)*7;x.strokeStyle='#fff8';x.lineWidth=1;x.beginPath();x.moveTo(bx,by);x.lineTo(bx-4,by+30);x.stroke();dot(['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4],bx,by,11)}
 const party=out||bt>40||!on;
 if(party)for(let k=0;k<45;k++)box(['#ff5c9d','#ffb400','#38d9a9','#fff'][k%4],(k*97+Math.sin(p/5+k)*12)%600,(k*53+p*(12+k%5*3))%300,4,7);
 x.globalAlpha=.5;if(out)for(let k=0;k<14;k++){const c=((k*48-s*.7)%672+672)%672-30,j=Math.abs(Math.sin(p/3+k))*9,col=['#ff5c9d','#ffb400','#38d9a9','#6fc3ff'][k%4];box(col,c-7,G-30-j,14,24);dot('#c98d62',c,G-38-j,8);box(col,c-14,G-48-j,4,22);box(col,c+10,G-48-j,4,22)}}
@@ -382,13 +426,13 @@ if(i%2){box('#0d0622dd',a,338,90,22);box('#0d0622dd',a+12,322,10,16);box('#0d062
 
 function paint(){
 const s=on?d*6:0,p=performance.now()/75,out=on&&d>4000;
-scenery(s,on?Math.min(zone,3):0,out);hype(s,p,out);x.globalAlpha=1;
+scenery(s,on?Math.min(zone,3):0,out);box('rgba(10,5,32,.28)',0,0,600,300);hype(s,p,out);x.globalAlpha=1;
 box(out?'#7b6a8f':'#c4622d',0,G,600,60);box('#ffffff55',0,G,600,3);
 for(let i=0;i<17;i++)box('#14092e88',i*40-s%40,G+6,3,54);box('#14092e88',0,G+30,600,3);
 if(!on){t('THE GREAT LAB ESCAPE',300,24,20,'#ffb400');t('Reach the Samyukth gate!',300,190);person(360,G,1,p,false,false,1.3);person(200,G,1,p+1,true,false,1.3);return}
 if(END-d<90){const a=150+(END-d)*6;box('#ffb400',a-60,150,12,150);box('#ffb400',a+60,150,12,150);box('#ff5c9d',a-70,130,152,34);t('SAMYUKTH',a+6,142,13,'#14092e');t('CSIR-IICT',a+6,156,8,'#14092e')}
 pens.forEach(q=>{dot('#ffffff33',q.x,q.y,17);t('📊',q.x,q.y,24)});
-obs.forEach(o=>{x.fillStyle='#0003';x.beginPath();x.ellipse(o.x,G+3,26,5,0,0,7);x.fill();gear(o.i,o.x,p)});
+obs.forEach(o=>{x.fillStyle='#0003';x.beginPath();x.ellipse(o.x,G+3,26,5,0,0,7);x.fill();x.save();pop();gear(o.i,o.x,p);x.restore()});
 x.fillStyle='#0004';x.beginPath();x.ellipse(150,G+4,20,5,0,0,7);x.fill();
 if(!(hurt%10>5))person(150,y,1,on?ph:p,false,y<G);
 if(d>1500&&!hurt)for(let k=0;k<4;k++)box('#fff7',95-(p*9+k*23)%60,y-60+k*14,18+d/300,2);
@@ -403,12 +447,17 @@ document.getElementById('r').onclick=start}
 
 O.innerHTML='<p>Tap or press Space to jump.<br>Tap twice for a double jump.<br>Run clean to lose your supervisor.<br>Stumbles slow you down!<br>Grab ☕ to smash hurdles.</p><button id="r">Run!</button>';
 document.getElementById('r').onclick=start;
-x.canvas.onpointerdown=jump;
+document.querySelector&&(document.querySelector('main').onpointerdown=e=>{if(e.target.tagName!='BUTTON')jump()});
 document.getElementById('p').onclick=e=>{setPause(!paused);e.target.blur()};
 document.getElementById('m').onclick=e=>{muted=!muted;e.target.textContent='Sound: '+(muted?'off':'on');e.target.blur()};
 onkeydown=e=>{if(on&&(e.code=='Space'||e.code=='ArrowUp')){e.preventDefault();if(!e.repeat)jump()}};
 let last=0,acc=0;
 (function loop(n=0){acc+=Math.min(100,n-last);last=n;while(acc>16.6){if(on&&!paused)step();acc-=16.6}draw();requestAnimationFrame(loop)})();
+const fsb=document.getElementById('f'),root=document.documentElement;
+if(root&&root.requestFullscreen){
+fsb.onclick=()=>{fsb.blur();if(document.fullscreenElement)document.exitFullscreen();else root.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>fsb.textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen')}
+else if(fsb.style)fsb.style.display='none';
 </script>
 </body>
 </html>
